@@ -1,0 +1,56 @@
+version: "1.0"
+agent_id: "jira-daily-status"
+agent_name: "Jira Daily Status Reporter"
+
+categories:
+  - category: "connector"
+    label: "Connectors"
+    groups:
+      - name: "Jira"
+        icon: "📋"
+        description: "Jira Cloud API for ticket data"
+        vars:
+          - key: JIRA_URL
+            label: "Jira URL"
+            required: true
+            secret: false
+            placeholder: "https://yourcompany.atlassian.net"
+            help: "Your Jira instance URL (e.g., https://yourcompany.atlassian.net)"
+          - key: JIRA_EMAIL
+            label: "Jira Email"
+            required: true
+            secret: false
+            placeholder: "your-email@example.com"
+            help: "Email address associated with your Jira account"
+          - key: JIRA_API_TOKEN
+            label: "API Token"
+            required: true
+            secret: true
+            help: "Generate at https://id.atlassian.com/manage-profile/security/api-tokens"
+
+  - category: "infrastructure"
+    label: "Infrastructure"
+    groups:
+      - name: "Database"
+        icon: "🗄️"
+        description: "PostgreSQL for result storage (optional — agent works without it)"
+        vars:
+          - key: PG_CONNECTION_STRING
+            label: "Connection String"
+            required: false
+            secret: true
+            placeholder: "postgresql://user:pass@host:5432/dbname"
+            help: "PostgreSQL connection string for storing daily reports and ticket history"
+          - key: ORG_ID
+            label: "Organisation ID"
+            required: false
+            secret: false
+            default: "default"
+            help: "Organisation identifier for database schema namespacing"
+          - key: AGENT_ID
+            label: "Agent ID"
+            required: false
+            secret: false
+            auto_fill: true
+            default: "jira-daily-status"
+            help: "Agent identifier for database schema namespacing"

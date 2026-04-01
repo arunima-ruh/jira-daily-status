@@ -1,0 +1,8 @@
+{
+  "name": "daily-report",
+  "description": "Daily Jira status report at 10:00 AM UTC",
+  "schedule": "0 10 * * *",
+  "workflow": "main",
+  "enabled": true,
+  "timezone": "UTC"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "jira-daily-status",
+  "version": "1.0.0",
+  "description": "Daily Jira ticket status report for project ES, grouped by status and delivered via Slack DM at 10 AM UTC",
+  "agent_metadata": {
+    "agent_name": "Jira Daily Status Reporter",
+    "agent_id": "jira-daily-status",
+    "avatar": "📋",
+    "tone": "Professional and concise",
+    "domain": "Project Management & Issue Tracking",
+    "primary_users": "Individual developers tracking their assigned Jira tickets",
+    "automation_type": "data_pipeline",
+    "schedule_description": "Daily at 10:00 AM UTC",
+    "cron_expression": "0 10 * * *"
+  },
+  "skills": [
+    "data-writer",
+    "result-query",
+    "jira-ticket-fetcher",
+    "status-analyzer",
+    "report-formatter"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml"
+  },
+  "cron": {
+    "daily-report": "cron/daily-report.json"
+  },
+  "env": {
+    "required": [
+      "JIRA_URL",
+      "JIRA_EMAIL",
+      "JIRA_API_TOKEN"
+    ],
+    "optional": [
+      "PG_CONNECTION_STRING",
+      "ORG_ID",
+      "AGENT_ID"
+    ]
+  }
+}

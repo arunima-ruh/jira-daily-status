@@ -1,0 +1,35 @@
+name: "jira-daily-status"
+description: "Daily Jira ticket status report workflow"
+version: "1.0.0"
+
+steps:
+  - id: provision
+    skill: data-writer
+    description: "Provision database schema (first run only)"
+    exec: "python3 ${PROJECT_ROOT}/scripts/data_writer.py provision"
+    continue_on_error: true
+
+  - id: fetch-tickets
+    skill: jira-ticket-fetcher
+    description: "Fetch assigned tickets from project ES"
+    depends_on: [provision]
+
+  - id: analyze-status
+    skill: status-analyzer
+    description: "Group tickets by status and compute counts"
+    depends_on: [fetch-tickets]
+
+  - id: format-report
+    skill: report-formatter
+    description: "Format status summary into Slack message"
+    depends_on: [analyze-status]
+
+  - id: send-to-slack
+    type: native-tool
+    tool: message
+    description: "Send report via Slack DM"
+    depends_on: [format-report]
+    exec: |
+      MESSAGE=$(cat /tmp/slack-message_${RUN_ID}.txt)
+      # Note: The agent's SOUL.md handles actual message() tool invocation
+      echo "${MESSAGE}"

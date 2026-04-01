@@ -1,0 +1,81 @@
+version: "1.0"
+agent_id: "jira-daily-status"
+agent_name: "Jira Daily Status Reporter"
+
+tables:
+  result_daily_summary:
+    description: "Daily aggregated ticket counts by status"
+    write_mode: "upsert"
+    columns:
+      id:
+        type: "uuid"
+        primary_key: true
+      report_date:
+        type: "string"
+        max_length: 10
+        required: true
+      todo_count:
+        type: "integer"
+        required: true
+      in_progress_count:
+        type: "integer"
+        required: true
+      in_review_count:
+        type: "integer"
+        required: true
+      done_count:
+        type: "integer"
+        required: true
+      total_count:
+        type: "integer"
+        required: true
+      run_id:
+        type: "uuid"
+        required: true
+      computed_at:
+        type: "datetime"
+        required: true
+    conflict_columns:
+      - "report_date"
+
+  result_ticket_details:
+    description: "Individual ticket metadata for drill-down and historical tracking"
+    write_mode: "upsert"
+    columns:
+      id:
+        type: "uuid"
+        primary_key: true
+      ticket_key:
+        type: "string"
+        max_length: 50
+        required: true
+      summary:
+        type: "text"
+        required: true
+      status:
+        type: "string"
+        max_length: 50
+        required: true
+      priority:
+        type: "string"
+        max_length: 20
+        required: false
+      assignee:
+        type: "string"
+        max_length: 100
+        required: false
+      ticket_url:
+        type: "string"
+        max_length: 500
+        required: true
+      last_updated:
+        type: "datetime"
+        required: false
+      run_id:
+        type: "uuid"
+        required: true
+      computed_at:
+        type: "datetime"
+        required: true
+    conflict_columns:
+      - "ticket_key"
